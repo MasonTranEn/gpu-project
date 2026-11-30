@@ -1,0 +1,8 @@
+{
+  "files.exclude": {
+    "**/build": true,
+    "**/*_sim": true,
+    "**/*.vvp": true,
+    "**/*.vcd": true
+  }
+}

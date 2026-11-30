@@ -1,0 +1,12 @@
+# Icarus Verilog simulation output and waveforms
+/build/
+*_sim
+*.vvp
+*.vcd
+
+# Editor and temporary files
+*.swp
+*.swo
+*.tmp
+*.bak
+*~
