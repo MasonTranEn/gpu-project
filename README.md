@@ -1,6 +1,8 @@
 # GPU Project
 
-I'm learning Verilog by building toward a 16-bit, four-lane GPU-like processor. The current circuits are an AND gate, an XNOR gate, and two multiplexers. Each circuit has its own simulation.
+I'm building toward a 16-bit, four-lane GPU-like processor in Verilog. So far I've built logic gates, multiplexers, ripple-carry adders, a shared add/subtract unit, and a [five-operation 16-bit ALU](rtl/alu16.v) that supports ADD, SUB, AND, OR, and XOR.
+
+The ALU passed 327,685 simulation checks. The next milestone is a clocked 16-bit register. The [engineering learning log](docs/learning-log.md) documents each circuit, mistakes I worked through, and what its tests cover.
 
 | Path | Purpose |
 | --- | --- |
@@ -31,6 +33,7 @@ make                   # List circuits and commands
 make compile-mux2      # Compile without running
 make mux2              # Compile if needed, then run the 2-to-1 mux simulation
 make mux4              # Run the 4-to-1 mux simulation
+make alu16             # Run the five-operation 16-bit ALU simulation
 make test              # Attempt every discovered simulation
 make wave-mux2         # Run the simulation, then open its waveform in GTKWave
 make clean             # Clear current simulation outputs
@@ -42,7 +45,10 @@ Make pairs `rtl/<circuit>.v` with `testbench/<circuit>_tb.v` and selects `<circu
 
 ### Current verification
 
-The AND, XNOR, and 2-to-1 mux testbenches print outputs for manual inspection. The 4-to-1 mux testbench applies 64 input combinations, but its checks are after the stimulus loop, so its summary covers only the final combination. Its failure branch prints a message and exits normally.
+- The 16-bit ALU passed 327,685 checks. This included 65,536 checks each for increment and decrement, 65,536 checks each for AND, OR, and XOR with varied operand pairs, and five directed cases. The run covered a subset of all possible operand pairs.
+- The parameterized ripple-carry adder passed 65,536 checks at width 16. The 16-bit add/subtract unit passed 131,076 checks.
+- The 4-to-1 multiplexer checks all 64 binary input and select combinations. The AND, XNOR, half-adder, and 2-to-1 mux benches print outputs for inspection.
+- The full test suite currently exits with an error because the standalone four-bit adder and full-adder testbenches fail to compile. The suite continues and runs the ALU bench.
 
 ## Run from VS Code
 
