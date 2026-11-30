@@ -41,14 +41,14 @@ make clean             # Clear current simulation outputs
 
 Make pairs `rtl/<circuit>.v` with `testbench/<circuit>_tb.v` and selects `<circuit>_tb` as the top-level module. Follow that naming pattern to add a circuit. Icarus uses Verilog-2005 by default in this Makefile. It writes the compiled simulation to `build/<circuit>.vvp`. Make runs `vvp` from `build/`, so a testbench that uses a relative `$dumpfile("<circuit>.vcd")` writes its waveform there. `make clean` clears simulation outputs directly in `build/` and preserves archives in `build/previous/`.
 
-`make test` keeps going after a failed compile or simulation and returns a nonzero status if any command fails. The run uses `vvp -N` so a testbench's `$stop` returns an error status instead of waiting for input. A normal simulator exit means the run finished. Printed messages alone carry no exit status.
+`make test` keeps going after a failed compile or simulation and returns a nonzero status if any command fails. The Makefile runs `vvp -N` so a testbench mismatch can report an error through `$stop`. Successful benches report the result and finish with `$finish`.
 
 ### Current verification
 
 - The 16-bit ALU passed 327,685 checks. This included 65,536 checks each for increment and decrement, 65,536 checks each for AND, OR, and XOR with varied operand pairs, and five directed cases. The run covered a subset of all possible operand pairs.
 - The parameterized ripple-carry adder passed 65,536 checks at width 16. The 16-bit add/subtract unit passed 131,076 checks.
-- The 4-to-1 multiplexer checks all 64 binary input and select combinations. The AND, XNOR, half-adder, and 2-to-1 mux benches print outputs for inspection.
-- The full test suite currently exits with an error because the standalone four-bit adder and full-adder testbenches fail to compile. The suite continues and runs the ALU bench.
+- The 4-to-1 multiplexer checks all 64 binary input and select combinations. The AND, XNOR, half-adder, full-adder, and 2-to-1 mux benches check their full binary truth tables. The four-bit adder checks all 256 binary operand pairs.
+- All ten testbenches pass with `make test`. A deliberately incorrect expectation in an isolated copy confirmed that a mismatch fails the test command. GitHub Actions runs the same suite on pull requests and pushes to `main`.
 
 ## Run from VS Code
 

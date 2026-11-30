@@ -13,8 +13,7 @@ module adder4_tb;
         .cout(cout)
     );
 
-    initial begin
-      integer i;
+integer i;
 integer errors;
 
 initial begin
@@ -34,8 +33,10 @@ initial begin
 
     if (errors == 0)
         $display("ALL 256 TESTS PASSED");
-    else
+    else begin
         $display("FAILED: %0d errors", errors);
+        $stop;
+    end
 
     $finish;
 end

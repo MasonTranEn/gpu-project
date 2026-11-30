@@ -13,6 +13,17 @@ module half_adder_tb;
         .carry(carry)
     );
 
+    task check_result;
+        input [1:0] expected;
+        begin
+            #10;
+            if ({carry, sum} !== expected) begin
+                $display("FAIL: time=%0t expected=%b actual=%b", $time, expected, {carry, sum});
+                $stop;
+            end
+        end
+    endtask
+
     initial begin
         $dumpfile("half_adder.vcd");
         $dumpvars(0, half_adder_tb);
@@ -21,18 +32,19 @@ module half_adder_tb;
                  $time, a, b, sum, carry);
 
         a = 0; b = 0;
-        #10;
+        check_result(2'd0);
 
         a = 0; b = 1;
-        #10;
+        check_result(2'd1);
 
         a = 1; b = 0;
-        #10;
+        check_result(2'd1);
 
         a = 1; b = 1;
-        #10;
+        check_result(2'd2);
 
         
+        $display("ALL 4 TESTS PASSED");
         $finish;
     end
 
