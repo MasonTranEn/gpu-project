@@ -12,6 +12,17 @@ module xnor_gate_tb;
         .out(out)
     );
 
+    task check_result;
+        input expected;
+        begin
+            #10;
+            if (out !== expected) begin
+                $display("FAIL: time=%0t expected=%b actual=%b", $time, expected, out);
+                $stop;
+            end
+        end
+    endtask
+
     initial begin
         $dumpfile("xnor_gate.vcd");
         $dumpvars(0, xnor_gate_tb);
@@ -20,17 +31,18 @@ module xnor_gate_tb;
                  $time, a, b, out);
 
         a = 0; b = 0;
-        #10;
+        check_result(1'd1);
 
         a = 0; b = 1;
-        #10;
+        check_result(1'd0);
 
         a = 1; b = 0;
-        #10;
+        check_result(1'd0);
 
         a = 1; b = 1;
-        #10;
+        check_result(1'd1);
 
+        $display("ALL 4 TESTS PASSED");
         $finish;
     end
 

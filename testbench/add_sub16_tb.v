@@ -93,8 +93,10 @@ initial begin
 
     if (errors == 0)
         $display("ALL 131076 TESTS PASSED");
-    else
+    else begin
         $display("FAILED: %0d errors", errors);
+        $stop;
+    end
 
     $finish;
 end

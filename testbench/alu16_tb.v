@@ -134,8 +134,10 @@ end
 
     if (errors == 0)
         $display("ALL TESTS PASSED");
-    else
+    else begin
         $display("FAILED: %0d errors", errors);
+        $stop;
+    end
 
     $finish;
 end

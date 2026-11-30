@@ -69,8 +69,10 @@ end
 
 	    if (errors == 0)
 	    $display("ALL TESTS PASSED");
-	    else
-	    $display("FAILED: %0d errors", errors);		
+	    else begin
+	        $display("FAILED: %0d errors", errors);
+	        $stop;
+	    end
         $finish;
 
     end
